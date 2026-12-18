@@ -6,9 +6,11 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
-- **Spruce updates itself.** **Spruce → Check for Updates…** shows what's new in a newer version. It downloads the update only when you click **Install Update**, and installs it when you click **Install and Relaunch** (or when you next quit Spruce). Automatic checks, about once a day, are off until you turn them on: Spruce asks once, and **Spruce → Check for Updates Automatically** changes it. Updates come from this project's GitHub releases and must be signed with the Studio SinX key. Built with [Sparkle](https://sparkle-project.org) 2.11.0.
+- **Spruce updates itself.** **Spruce → Check for Updates…** shows what's new in a newer version. It downloads the update only when you click **Install Update**, and installs it when you click **Install and Relaunch** (or when you next quit Spruce). Automatic checks, about once a day, are off until you turn them on: Spruce asks once, and **Spruce → Check for Updates Automatically** changes it. Updates come from this project's GitHub releases and must be signed with the Studio SinX key. Built with [Sparkle](https://sparkle-project.org) 2.11.0. Spruce 1.0.x can't update itself, so download this version once; later versions can then be installed from Spruce.
 
 ### Changed
 
@@ -79,7 +81,8 @@ First public release.
 - About panel, Help menu links, privacy policy, and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Spruce/compare/v1.0.2...HEAD
+[unreleased]: https://github.com/sindujan/Spruce/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/sindujan/Spruce/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/sindujan/Spruce/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/sindujan/Spruce/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sindujan/Spruce/releases/tag/v1.0.0

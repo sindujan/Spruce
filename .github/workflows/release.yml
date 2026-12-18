@@ -1,0 +1,66 @@
+name: Release
+
+# Push an annotated tag vX.Y.Z (matching the VERSION file) to build and publish a release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # the build number is the commit count
+
+      - name: Check the tag matches VERSION
+        run: |
+          VERSION=$(tr -d '[:space:]' < VERSION)
+          if [[ "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match VERSION file ($VERSION)"; exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Test
+        run: ./scripts/test.sh
+
+      - name: Build DMG
+        run: ./scripts/build-dmg.sh
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/ { exit }
+            on && /^\[[^]]+\]: / { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          {
+            echo
+            echo "### Install"
+            echo "Download **Spruce-$VERSION.dmg**, open it and drag Spruce to Applications. Spruce isn't notarized yet, so the first time you open it macOS will block it. See [Installing Spruce](https://github.com/${GITHUB_REPOSITORY}/blob/main/docs/INSTALL.md) for the one-time steps."
+            echo
+            echo "SHA-256: \`$(cut -d' ' -f1 build/Spruce-$VERSION.dmg.sha256)\`"
+          } >> notes.md
+          cat notes.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FLAGS=()
+          [[ "$VERSION" == *-* ]] && FLAGS=(--prerelease --latest=false)
+          gh release create "$GITHUB_REF_NAME" \
+            "build/Spruce-$VERSION.dmg" "build/Spruce-$VERSION.dmg.sha256" \
+            --verify-tag --draft --title "Spruce $VERSION" --notes-file notes.md "${FLAGS[@]}"
+          gh release edit "$GITHUB_REF_NAME" --draft=false

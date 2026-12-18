@@ -1,0 +1,60 @@
+import AppKit
+import Foundation
+
+/// Who made Spruce and where to find it. The repository address is the one place to change when the
+/// GitHub repository is created or moved; every link in the app is built from it.
+enum AppInfo {
+    static let name = "Spruce"
+    static let developer = "Sindujan De Silva"
+    static let company = "Studio SinX"
+    static let copyright = "Copyright © 2026 Studio SinX"
+    static let license = "MIT License"
+
+    static let repository = URL(string: "https://github.com/sindujan/Spruce")!
+
+    static var releases: URL { repository.appendingPathComponent("releases") }
+    static var issues: URL { repository.appendingPathComponent("issues") }
+    static var privacyPolicy: URL { repository.appendingPathComponent("blob/main/PRIVACY.md") }
+    static var licenseURL: URL { repository.appendingPathComponent("blob/main/LICENSE") }
+
+    /// Marketing version (e.g. 1.0.0) and build number from the app bundle; "dev" when run with `swift run`.
+    static var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
+    }
+    static var build: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
+    }
+
+    /// Shows the standard About panel with the developer, company, license and privacy statement.
+    @MainActor static func showAboutPanel() {
+        let body = """
+        Developed by \(developer), \(company).
+        Free and open-source software under the \(license).
+
+        Spruce works entirely on your Mac. It collects no personal data, has no analytics and sends nothing over the internet.
+
+        Provided "as is", without warranty. Everything except Empty Trash goes to the Trash first, so review before you empty it.
+        """
+        let credits = NSMutableAttributedString(string: body, attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .foregroundColor: NSColor.labelColor,
+        ])
+        credits.append(NSAttributedString(string: "\n\n"))
+        credits.append(NSAttributedString(string: repository.absoluteString, attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .link: repository,
+        ]))
+        let centered = NSMutableParagraphStyle()
+        centered.alignment = .center
+        credits.addAttribute(.paragraphStyle, value: centered, range: NSRange(location: 0, length: credits.length))
+
+        NSApp.activate(ignoringOtherApps: true)
+        NSApp.orderFrontStandardAboutPanel(options: [
+            .applicationName: name,
+            .applicationVersion: version,
+            .version: build,
+            .credits: credits,
+            NSApplication.AboutPanelOptionKey(rawValue: "Copyright"): "\(copyright). \(license).",
+        ])
+    }
+}

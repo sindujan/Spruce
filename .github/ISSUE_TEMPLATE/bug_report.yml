@@ -1,0 +1,60 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **If Spruce removed something it shouldn't have, or could, please use private security reporting instead** (Security tab → Report a vulnerability).
+        Please don't include personal file names or paths you'd rather keep private.
+  - type: input
+    id: version
+    attributes:
+      label: Spruce version
+      description: Spruce menu → About Spruce
+      placeholder: 1.0.0 (1)
+    validations:
+      required: true
+  - type: dropdown
+    id: macos
+    attributes:
+      label: macOS version
+      options: [macOS 14 Sonoma, macOS 15 Sequoia, macOS 26, macOS 27, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Mac
+      options: [Apple silicon, Intel]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Dashboard, Smart Care, System Junk, Trash Bins, Malware Check, Privacy, Performance, Monitor, Uninstaller, Large & Old Files, Duplicates, Space Lens, Menu bar, Installing / opening the app, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues.
+          required: true
+        - label: I removed personal information (names, file paths, screenshots of private files).
+          required: true

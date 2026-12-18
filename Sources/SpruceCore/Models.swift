@@ -46,6 +46,9 @@ public enum TestMode {
         .first { $0.hasPrefix("--home=") }
         .map { URL(fileURLWithPath: String($0.dropFirst("--home=".count))).resolvingSymlinksInPath() }
     public static var isOn: Bool { home != nil }
+    /// `--screenshot` hides the test-mode banner, for README screenshots of a demo home. It has an effect only
+    /// together with `--home=`, so Spruce stays confined to that folder either way.
+    public static var hidesBanner: Bool { isOn && ProcessInfo.processInfo.arguments.contains("--screenshot") }
 }
 
 public extension URL {

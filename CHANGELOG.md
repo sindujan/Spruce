@@ -6,6 +6,15 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Added
+
+- Screenshots of Spruce in the README.
+- `scripts/make-demo-home.sh`, which makes a folder of realistic made-up files for screenshots, and a `--screenshot` flag that hides the test-mode banner.
+
+### Fixed
+
+- Malware Check now says "1 item needs a look" instead of "1 items need a look".
+
 ## [1.0.1] - 2026-12-18
 
 ### Added

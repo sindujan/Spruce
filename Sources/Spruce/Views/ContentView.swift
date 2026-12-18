@@ -30,7 +30,7 @@ struct ContentView: View {
             .animation(.easeInOut(duration: 0.2), value: state.module)
             .preferredColorScheme(.dark)
             .safeAreaInset(edge: .top, spacing: 0) {
-                if let home = TestMode.home {
+                if let home = TestMode.home, !TestMode.hidesBanner {
                     Label("TEST MODE: working only on \(home.path)", systemImage: "testtube.2")
                         .font(.callout.bold())
                         .frame(maxWidth: .infinity)

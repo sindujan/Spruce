@@ -23,9 +23,9 @@ struct ProtectionView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(model.suspicious.isEmpty ? "No threats found" : "\(model.suspicious.count) items need a look")
+                        Text(model.suspicious.isEmpty ? "No threats found" : model.suspicious.count == 1 ? "1 item needs a look" : "\(model.suspicious.count) items need a look")
                             .font(.largeTitle.bold())
-                        Text("Checked \(model.items.count) launch agents and daemons.").foregroundStyle(.secondary)
+                        Text(model.items.count == 1 ? "Checked 1 launch agent or daemon." : "Checked \(model.items.count) launch agents and daemons.").foregroundStyle(.secondary)
                     }
                     Spacer()
                     Toggle("Show all items", isOn: $showAll).toggleStyle(.switch)

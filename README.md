@@ -9,6 +9,8 @@
 
 Made by **Sindujan De Silva** · **Studio SinX**
 
+![Spruce's Smart Care screen after a checkup: cards for System Junk, Trash, Malware Check, Memory, App Leftovers and Large Files, with a Run button](docs/screenshots/smart-care.webp)
+
 ---
 
 ## Features
@@ -27,6 +29,29 @@ Made by **Sindujan De Silva** · **Studio SinX**
 | Files | **Large & Old Files** | Files over 50 MB in your home folder, grouped by kind. Nothing is pre-selected. |
 | | **Duplicates** | Identical files in Desktop, Documents, Downloads, Pictures, Movies and Music. The newest copy is always kept. |
 | | **Space Lens** | Folder sizes as bars. Click to drill in. |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/dashboard.webp" alt="Dashboard: Mac health, live disk, memory, CPU and battery, and what the last checkup found"></td>
+    <td><img src="docs/screenshots/system-junk.webp" alt="System Junk: caches, logs, saved app state, developer junk and old installers, each with a size and a checkbox"></td>
+  </tr>
+  <tr>
+    <td align="center">Dashboard</td>
+    <td align="center">System Junk</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/malware-check.webp" alt="Malware Check: a startup item that runs a missing program from a hidden temporary folder, with Disable and Remove buttons"></td>
+    <td><img src="docs/screenshots/duplicates.webp" alt="Duplicates: two files with two copies each, one copy of each selected for removal"></td>
+  </tr>
+  <tr>
+    <td align="center">Malware Check</td>
+    <td align="center">Duplicates</td>
+  </tr>
+</table>
+
+The screenshots use a folder of made-up files in test mode (`scripts/make-demo-home.sh`), not anyone's real data.
 
 ## Safety first
 
@@ -88,7 +113,15 @@ open build/Spruce.app --args --home=$HOME/Desktop/spruce-testhome
 
 Other developer flags:
 - `--module=<name>` opens a module at launch;
-- `--scan` starts its scan, which is read-only.
+- `--scan` starts its scan, which is read-only;
+- `--screenshot` hides the test-mode banner. It works only together with `--home=`, so Spruce stays inside the test folder.
+
+To retake the README screenshots, make a demo folder of realistic made-up files and open each module on it:
+
+```bash
+./scripts/make-demo-home.sh ~/Desktop/spruce-demohome
+open build/Spruce.app --args --home=$HOME/Desktop/spruce-demohome --screenshot --module=smartCare --scan
+```
 
 ## Versions and releases
 

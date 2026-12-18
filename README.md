@@ -70,7 +70,7 @@ Spruce deletes files, so it's built to be careful:
 
 ## Privacy
 
-Spruce works entirely on your Mac. It collects no personal data, has no analytics or tracking, and makes no network connections. Read the full [Privacy Policy](PRIVACY.md).
+Spruce works entirely on your Mac. It collects no personal data and has no analytics or tracking. Its only network connection is checking GitHub for a new version of Spruce, when you ask or after you turn on automatic checks. Read the full [Privacy Policy](PRIVACY.md).
 
 ## Download and install
 
@@ -130,7 +130,7 @@ Spruce follows [Semantic Versioning](https://semver.org): **MAJOR.MINOR.PATCH**.
 - **Minor** (1.1.0): new features.
 - **Major** (2.0.0): changes that drop support for something, such as an older macOS.
 
-What changed in each version is in the [changelog](CHANGELOG.md). Every release on the [Releases page](https://github.com/sindujan/Spruce/releases) has a DMG and its SHA-256 checksum. To check for a new version, choose **Help → Check for New Versions** in Spruce.
+What changed in each version is in the [changelog](CHANGELOG.md). Every release on the [Releases page](https://github.com/sindujan/Spruce/releases) has a DMG and its SHA-256 checksum. To update, choose **Spruce → Check for Updates…** in Spruce 1.1.0 or later: it shows what's new and downloads the new version only when you click **Install Update**. Updates are signed, and Spruce refuses any that aren't. Spruce 1.0.x can't update itself, so download the latest version from the Releases page once.
 
 Maintainers: the release steps are in [CONTRIBUTING.md](CONTRIBUTING.md#releases-maintainer).
 
@@ -156,5 +156,7 @@ For bugs, please [open an issue](https://github.com/sindujan/Spruce/issues) so o
 
 Copyright © 2026 **Studio SinX**. Developed by **Sindujan De Silva**.
 Spruce is free and open-source software, released under the [MIT License](LICENSE). You may use, copy, modify and share it, as long as the copyright and license notice stay with it.
+
+Spruce updates itself with [Sparkle](https://sparkle-project.org), which is also released under the MIT License. Its notice is in the app at `Spruce.app/Contents/Resources/Sparkle-LICENSE.txt`.
 
 Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Spruce is an independent project. It is not affiliated with, sponsored by or endorsed by Apple Inc. or any other software maker.

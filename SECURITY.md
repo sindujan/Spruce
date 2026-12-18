@@ -1,6 +1,6 @@
 # Security Policy
 
-Spruce moves files to the Trash and can delete them permanently, so safety bugs matter. A safety bug is one that could make the app remove something the user didn't choose, or something outside the places it is meant to clean.
+Spruce moves files to the Trash and can delete them permanently, so safety bugs matter. A safety bug is one that could make the app remove something the user didn't choose, or something outside the places it is meant to clean. A way to make Spruce install an update that wasn't signed with the Studio SinX key, or to make its update check send more than the [privacy policy](PRIVACY.md#network) says, is a security bug too.
 
 ## Supported versions
 

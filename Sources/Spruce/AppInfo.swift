@@ -34,7 +34,7 @@ enum AppInfo {
         Developed by \(developer), \(company).
         Free and open-source software under the \(license).
 
-        Spruce works entirely on your Mac. It collects no personal data, has no analytics and sends nothing over the internet.
+        Spruce works entirely on your Mac. It collects no personal data and has no analytics. It goes online only to check for updates, when you ask or have turned on automatic checks.
 
         Provided "as is", without warranty. Everything except Empty Trash goes to the Trash first, so review before you empty it.
         """

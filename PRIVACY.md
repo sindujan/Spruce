@@ -1,13 +1,13 @@
 # Spruce Privacy Policy
 
 **Effective date:** 18 December 2026
-**Last updated:** 18 December 2026 (version 1.0.1: added a contact email)
+**Last updated:** 18 December 2026 (version 1.1.0: checking for updates)
 **Applies to:** Spruce for macOS, version 1.0.0 and later
 **Published by:** Studio SinX (developer: Sindujan De Silva)
 
 ## The short version
 
-Spruce runs entirely on your Mac. It does not collect, store, sell or send any personal data, to Studio SinX or to anyone else. It has no accounts, no analytics, no advertising, no crash reporting and no network code.
+Spruce runs entirely on your Mac. It sends no personal data to Studio SinX, and Studio SinX never sees how you use it. It has no accounts, no analytics, no advertising and no crash reporting. The only thing Spruce sends anywhere is a check for a new version of Spruce, to GitHub, when you ask or after you turn on automatic checks. Like any web request, that shows GitHub your IP address (see [Network](#network)).
 
 ## What Spruce looks at on your Mac
 
@@ -35,6 +35,8 @@ It contains only dates, area names (such as "System Junk"), item counts and size
 
 macOS may also save ordinary app state, such as window size and position, as it does for every app.
 
+For software updates, Spruce saves a few settings in its preferences (`~/Library/Preferences/com.studiosinx.Spruce.plist`): whether automatic checks are on, whether it has asked you about them, when it last checked, any version you chose to skip, and a random number that Sparkle uses only on your Mac to spread updates out over time (it is never sent). While an update is being installed, the downloaded copy is kept in `~/Library/Caches/com.studiosinx.Spruce/org.sparkle-project.Sparkle` and removed when the installation finishes; anything left over and older than 10 days is removed the next time Spruce downloads an update. Spruce keeps no cookies and no copy of web responses.
+
 ## What Spruce changes on your Mac
 
 Spruce removes nothing unless you select it and confirm.
@@ -51,15 +53,23 @@ Spruce removes nothing unless you select it and confirm.
 
 ## Network
 
-Spruce makes no network connections. Links in the Help menu and the About panel (to the GitHub project page, releases and issues) open in your web browser only when you click them. **Contact the Developer…** and the email address in the About panel only open a new message in your own mail app. Nothing is sent unless you write and send it yourself. What happens on GitHub is covered by [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Spruce connects to the internet for one thing only: **checking for a new version of Spruce**. It uses [Sparkle](https://sparkle-project.org), the open-source updater many Mac apps use.
 
+- **When:** only when you choose **Spruce → Check for Updates…**, or, if you turn on **Check for Updates Automatically**, about once a day. Spruce asks once, on its second launch, whether to check automatically; the answer is off until you choose. You can change it at any time in the Spruce menu.
+- **What is sent:** a request to GitHub, where Spruce is published, for the update list (`github.com/sindujan/Spruce/releases`) and, only if you click **Install Update**, a download of the new version. GitHub serves these files from `github.com` and `release-assets.githubusercontent.com`. Each request includes your IP address, the app's name and version (for example `Spruce/1.1.0 Sparkle/2.11.0`) and standard web headers such as your preferred languages. There is no identifier: Spruce refuses the cookies GitHub sets. Sparkle's optional system profile is turned off, and nothing about your files or your Mac is sent.
+- **Who receives it:** GitHub, which hosts Spruce's releases, under [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Studio SinX does not receive it and can't see who checked.
+- **Installing:** if a new version exists, Spruce shows you what's new. Nothing is downloaded or installed until you click **Install Update**. Spruce then installs it when you click **Install and Relaunch**, or the next time you quit Spruce. Every update must be signed with Studio SinX's key, or Spruce refuses it.
+
+Test mode (`--home=`, for developers) never checks for updates.
+
+Links in the Help menu and the About panel (to the GitHub project page, releases and issues) open in your web browser only when you click them. **Contact the Developer…** and the email address in the About panel only open a new message in your own mail app. Nothing is sent unless you write and send it yourself.
 ## Children
 
 Spruce is general-purpose utility software. It collects no data from anyone, including children.
 
 ## Your rights
 
-Spruce sends nothing to Studio SinX: all the data Spruce uses stays on your Mac, under your control. The only personal data Studio SinX may hold is an email you choose to send. You can ask to see, correct or delete it at any time (see Contact below).
+Spruce sends nothing to Studio SinX. Apart from the update check described in [Network](#network), the data Spruce uses stays on your Mac, under your control. The only personal data Studio SinX may hold is an email you choose to send. You can ask to see, correct or delete it at any time (see Contact below).
 
 ## Changes to this policy
 

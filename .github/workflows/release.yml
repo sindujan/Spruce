@@ -37,14 +37,21 @@ jobs:
       - name: Build DMG
         run: ./scripts/build-dmg.sh
 
+      # The update feed that Spruce's Check for Updates… reads (Sparkle). Pre-releases get none, so people on
+      # the stable version are only offered stable versions: the feed address follows the latest stable release.
+      - name: Update feed
+        if: ${{ !contains(env.VERSION, '-') }}
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$SPARKLE_ED_PRIVATE_KEY" ]]; then
+            echo "::error::The SPARKLE_ED_PRIVATE_KEY secret is missing, so the update can't be signed. See CONTRIBUTING.md."; exit 1
+          fi
+          ./scripts/make-appcast.sh
+
       - name: Release notes from CHANGELOG.md
         run: |
-          awk -v v="$VERSION" '
-            $0 ~ "^## \\[" v "\\]" { on = 1; next }
-            on && /^## \[/ { exit }
-            on && /^\[[^]]+\]: / { exit }
-            on { print }
-          ' CHANGELOG.md > notes.md
+          ./scripts/changelog-section.sh "$VERSION" > notes.md
           {
             echo
             echo "### Install"
@@ -59,8 +66,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           FLAGS=()
-          [[ "$VERSION" == *-* ]] && FLAGS=(--prerelease --latest=false)
-          gh release create "$GITHUB_REF_NAME" \
-            "build/Spruce-$VERSION.dmg" "build/Spruce-$VERSION.dmg.sha256" \
+          ASSETS=("build/Spruce-$VERSION.dmg" "build/Spruce-$VERSION.dmg.sha256")
+          if [[ "$VERSION" == *-* ]]; then
+            FLAGS=(--prerelease --latest=false)
+          else
+            ASSETS+=(build/appcast.xml)
+          fi
+          gh release create "$GITHUB_REF_NAME" "${ASSETS[@]}" \
             --verify-tag --draft --title "Spruce $VERSION" --notes-file notes.md "${FLAGS[@]}"
           gh release edit "$GITHUB_REF_NAME" --draft=false

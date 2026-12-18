@@ -8,8 +8,14 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### Added
 
+- **Spruce updates itself.** **Spruce → Check for Updates…** shows what's new in a newer version. It downloads the update only when you click **Install Update**, and installs it when you click **Install and Relaunch** (or when you next quit Spruce). Automatic checks, about once a day, are off until you turn them on: Spruce asks once, and **Spruce → Check for Updates Automatically** changes it. Updates come from this project's GitHub releases and must be signed with the Studio SinX key. Built with [Sparkle](https://sparkle-project.org) 2.11.0.
 - Screenshots of Spruce in the README.
 - `scripts/make-demo-home.sh`, which makes a folder of realistic made-up files for screenshots, and a `--screenshot` flag that hides the test-mode banner.
+
+### Changed
+
+- The privacy policy explains the update check: what is sent (a request to GitHub with the app's name and version), when, and what Spruce saves for it. Spruce refuses the cookies GitHub sets, so checks carry no identifier.
+- **Help → Check for New Versions** is now **Help → Release Notes**.
 
 ### Fixed
 

@@ -19,10 +19,13 @@ struct SpruceApp: App {
             CommandGroup(replacing: .appInfo) {
                 Button("About Spruce") { AppInfo.showAboutPanel() }
             }
+            CommandGroup(after: .appInfo) {
+                UpdateCommands(updater: Updater.shared)
+            }
             CommandGroup(replacing: .help) {
                 Link("Spruce on GitHub", destination: AppInfo.repository)
                 Link("Privacy Policy", destination: AppInfo.privacyPolicy)
-                Link("Check for New Versions", destination: AppInfo.releases)
+                Link("Release Notes", destination: AppInfo.releases)
                 Divider()
                 Link("Report a Problem", destination: AppInfo.issues)
                 Link("Contact the Developer…", destination: AppInfo.contactURL)
@@ -44,6 +47,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Lets `swift run` show a regular app with a Dock icon.
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
+        Updater.shared.start()
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 }

@@ -67,10 +67,18 @@ This skips Apple's download check for this app, so only do it for a copy you've 
 
 ## Updating
 
-1. Download the new DMG from the [Releases page](https://github.com/sindujan/Spruce/releases). In Spruce, **Help → Check for New Versions** takes you there.
-2. Drag it to Applications and choose **Replace**. Your history and settings are kept.
+From version 1.1.0, Spruce updates itself:
 
-Until Spruce is notarized, macOS may ask you to allow it again after an update, and you may need to switch Full Disk Access off and on again.
+1. Choose **Spruce → Check for Updates…**. If a new version exists, Spruce shows what's new.
+2. Click **Install Update**. Nothing is downloaded before you do. When it has downloaded, click **Install and Relaunch**: Spruce quits, installs the new version in the same place and opens it again. (If you close that window instead, the update is installed the next time you quit Spruce.) Your history and settings are kept.
+
+To have Spruce check by itself about once a day, turn on **Spruce → Check for Updates Automatically**. Spruce also asks about this once, on its second launch. It still installs nothing until you click **Install Update**.
+
+Spruce can't update itself while it runs from the DMG, or from where it was downloaded before you moved it. If you try, it tells you to quit, move Spruce to Applications and open it from there. If Spruce is in a folder you can't change, macOS asks for an administrator's password to install the update.
+
+**Spruce 1.0.0 and 1.0.1** can't update themselves. Download the latest DMG from the [Releases page](https://github.com/sindujan/Spruce/releases) once, drag Spruce to Applications and choose **Replace**, then open it as in [Open Spruce for the first time](#3-open-spruce-for-the-first-time): click **Open Anyway** in **System Settings → Privacy & Security**. After that, Spruce updates itself.
+
+Until Spruce is notarized, each update turns Full Disk Access off for Spruce, even though the switch still looks on. Switch it off and on again in **System Settings → Privacy & Security → Full Disk Access**, then reopen Spruce.
 
 ## Uninstalling
 

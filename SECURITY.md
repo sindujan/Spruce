@@ -15,6 +15,8 @@ Only the latest release gets fixes. Please update before reporting.
 
 **Please don't open a public issue.** Use GitHub's private reporting instead: go to the repository's **Security** tab, then **Report a vulnerability**.
 
+If you can't use GitHub, email **[sindujands@gmail.com](mailto:sindujands@gmail.com)** with "Spruce security" in the subject.
+
 Include:
 - the Spruce version and macOS version;
 - what happened and what you expected;

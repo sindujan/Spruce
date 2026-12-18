@@ -9,6 +9,9 @@ enum AppInfo {
     static let company = "Studio SinX"
     static let copyright = "Copyright © 2026 Studio SinX"
     static let license = "MIT License"
+    /// Public contact for questions and feedback. Opens the user's mail app; Spruce never sends anything itself.
+    static let contactEmail = "sindujands@gmail.com"
+    static var contactURL: URL { URL(string: "mailto:\(contactEmail)?subject=Spruce%20feedback")! }
 
     static let repository = URL(string: "https://github.com/sindujan/Spruce")!
 
@@ -39,11 +42,11 @@ enum AppInfo {
             .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
             .foregroundColor: NSColor.labelColor,
         ])
-        credits.append(NSAttributedString(string: "\n\n"))
-        credits.append(NSAttributedString(string: repository.absoluteString, attributes: [
-            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
-            .link: repository,
-        ]))
+        let small = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize)
+        credits.append(NSAttributedString(string: "\n\nContact: ", attributes: [.font: small, .foregroundColor: NSColor.labelColor]))
+        credits.append(NSAttributedString(string: contactEmail, attributes: [.font: small, .link: contactURL]))
+        credits.append(NSAttributedString(string: "\n", attributes: [.font: small]))
+        credits.append(NSAttributedString(string: repository.absoluteString, attributes: [.font: small, .link: repository]))
         let centered = NSMutableParagraphStyle()
         centered.alignment = .center
         credits.addAttribute(.paragraphStyle, value: centered, range: NSRange(location: 0, length: credits.length))

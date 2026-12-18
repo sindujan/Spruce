@@ -1,6 +1,7 @@
 # Spruce Privacy Policy
 
 **Effective date:** 18 December 2026
+**Last updated:** 18 December 2026 (version 1.0.1: added a contact email)
 **Applies to:** Spruce for macOS, version 1.0.0 and later
 **Published by:** Studio SinX (developer: Sindujan De Silva)
 
@@ -50,7 +51,7 @@ Spruce removes nothing unless you select it and confirm.
 
 ## Network
 
-Spruce makes no network connections. Links in the Help menu and the About panel (to the GitHub project page, releases and issues) open in your web browser only when you click them. What happens on GitHub is covered by [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Spruce makes no network connections. Links in the Help menu and the About panel (to the GitHub project page, releases and issues) open in your web browser only when you click them. **Contact the Developer…** and the email address in the About panel only open a new message in your own mail app. Nothing is sent unless you write and send it yourself. What happens on GitHub is covered by [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Children
 
@@ -58,7 +59,7 @@ Spruce is general-purpose utility software. It collects no data from anyone, inc
 
 ## Your rights
 
-Studio SinX does not receive any personal data from Spruce, so it holds nothing about you to access, correct or delete. All data stays on your Mac, under your control.
+Spruce sends nothing to Studio SinX: all the data Spruce uses stays on your Mac, under your control. The only personal data Studio SinX may hold is an email you choose to send. You can ask to see, correct or delete it at any time (see Contact below).
 
 ## Changes to this policy
 
@@ -66,4 +67,10 @@ If a future version changes how Spruce handles data, this policy will be updated
 
 ## Contact
 
-Questions about privacy can be raised by opening an issue on the project's GitHub page. Please don't post personal information in a public issue. For anything sensitive, use GitHub's private vulnerability reporting described in [SECURITY.md](SECURITY.md).
+For questions about privacy, email Sindujan De Silva (Studio SinX) at **[sindujands@gmail.com](mailto:sindujands@gmail.com)**, or open an issue on the project's GitHub page. Please don't post personal information in a public issue.
+
+If you email, your message and email address are used only to read and respond to it, including investigating a problem you report. Emails are stored in the developer's Gmail account, with Google as the email provider. They are not shared with anyone else and never sold. Your name is published, for example as credit for a security report, only if you ask for that.
+
+Emails are kept only as long as needed to deal with them. The lawful basis is the legitimate interest in answering you. You can ask to see, correct or delete your emails at any time by writing to the same address. If you're unhappy with how your data is handled, you can complain to the UK Information Commissioner's Office ([ico.org.uk](https://ico.org.uk)) or your local data protection authority.
+
+For security problems, use the private reporting described in [SECURITY.md](SECURITY.md).

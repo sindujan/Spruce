@@ -6,6 +6,16 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-18
+
+### Added
+- Contact details for the developer: **Help → Contact the Developer…** and an email link in the About panel. Both only open a new message in your own mail app.
+- A Contact section in the README.
+
+### Changed
+- The privacy policy, security policy and code of conduct now list **sindujands@gmail.com** as a contact. The privacy policy explains how emails you choose to send are handled, stored and deleted on request.
+- The "New issue" page on GitHub now points to the contact details for questions and feedback.
+
 ## [1.0.0] - 2026-12-18
 
 First public release.
@@ -35,5 +45,6 @@ First public release.
 - About panel, Help menu links, privacy policy, and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Spruce/compare/v1.0.0...HEAD
+[unreleased]: https://github.com/sindujan/Spruce/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/sindujan/Spruce/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sindujan/Spruce/releases/tag/v1.0.0

@@ -114,6 +114,11 @@ Spruce is provided **"as is", without warranty of any kind** (see the [license](
 
 The Malware Check is a heuristic review of startup items, not a replacement for antivirus software.
 
+## Contact
+
+Questions, ideas or feedback? Email **Sindujan De Silva** at [sindujands@gmail.com](mailto:sindujands@gmail.com), or use **Help → Contact the Developer…** in Spruce.
+For bugs, please [open an issue](https://github.com/sindujan/Spruce/issues) so others can follow along. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License and credits
 
 Copyright © 2026 **Studio SinX**. Developed by **Sindujan De Silva**.

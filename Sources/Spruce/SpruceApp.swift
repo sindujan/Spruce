@@ -25,6 +25,7 @@ struct SpruceApp: App {
                 Link("Check for New Versions", destination: AppInfo.releases)
                 Divider()
                 Link("Report a Problem", destination: AppInfo.issues)
+                Link("Contact the Developer…", destination: AppInfo.contactURL)
             }
         }
 

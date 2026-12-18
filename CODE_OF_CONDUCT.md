@@ -6,4 +6,4 @@ In short: be respectful and welcoming, assume good intent, and keep criticism ab
 
 ## Reporting
 
-To report unacceptable behaviour, contact the maintainer, Sindujan De Silva (Studio SinX), privately through GitHub: use the contact options on the maintainer's GitHub profile, or the repository's private security reporting for urgent cases. Reports are handled confidentially. The maintainer may remove content, or block participants who break this code.
+To report unacceptable behaviour, contact the maintainer, Sindujan De Silva (Studio SinX), privately by email at [sindujands@gmail.com](mailto:sindujands@gmail.com), with "Code of Conduct" in the subject. Reports are handled confidentially. The maintainer may remove content, or block participants who break this code.

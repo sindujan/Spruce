@@ -15,5 +15,16 @@
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
+    <!-- Software updates (Sparkle). See Sources/Spruce/Updater.swift and PRIVACY.md. -->
+    <key>SUFeedURL</key><string>https://github.com/sindujan/Spruce/releases/latest/download/appcast.xml</string>
+    <!-- Public half of the Studio SinX update key. Updates not signed with the matching private key are refused. -->
+    <key>SUPublicEDKey</key><string>g0uHv/2ZIgMX5AnYPzCtFHal6G4jMU+skaPUq/STUm8=</string>
+    <key>SUAllowsAutomaticUpdates</key><false/>
+    <key>SUVerifyUpdateBeforeExtraction</key><true/>
+    <key>SURequireSignedFeed</key><true/>
+    <key>SURequireFeedBundleIdentifier</key><true/>
+    <!-- 0: never fall back to an unsigned feed. (The fallback exists for Developer ID key rotation, which an
+         ad-hoc signed app can't use.) -->
+    <key>SUSignedFeedFailureExpirationInterval</key><integer>0</integer>
 </dict>
 </plist>

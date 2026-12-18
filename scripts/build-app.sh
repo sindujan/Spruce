@@ -16,8 +16,11 @@ for a in $ARCHS; do ARCH_FLAGS+=(--arch $a); done
 
 echo "→ Building release binary (${ARCHS[*]})"
 swift build -c release --product Spruce $ARCH_FLAGS
-BIN="$(swift build -c release $ARCH_FLAGS --show-bin-path)/Spruce"
+BIN_DIR="$(swift build -c release $ARCH_FLAGS --show-bin-path)"
+BIN="$BIN_DIR/Spruce"
 echo "  architectures: $(lipo -archs "$BIN")"
+# Spruce loads Sparkle.framework from Contents/Frameworks through this runpath (set in Package.swift).
+[[ "$(otool -l "$BIN")" == *"path @executable_path/../Frameworks "* ]] || { echo "✗ $BIN has no @executable_path/../Frameworks runpath" >&2; exit 1; }
 
 echo "→ Making icon"
 ICONSET=build/AppIcon.iconset
@@ -34,9 +37,22 @@ APP=build/Spruce.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Spruce"
+# SwiftPM also records absolute toolchain folders as runpaths. dyld would look for Sparkle.framework there before
+# Contents/Frameworks, so a framework planted in such a folder on a user's Mac could be loaded instead. Keep only
+# /usr/lib/swift and @-relative runpaths.
+EXE="$APP/Contents/MacOS/Spruce"
+for p in ${(u)${(f)"$(otool -l "$EXE" | awk '$1 == "cmd" && $2 == "LC_RPATH" { getline; getline; print $2 }')"}}; do
+  [[ "$p" == @* || "$p" == /usr/lib/swift ]] || install_name_tool -delete_rpath "$p" "$EXE"
+done
+RPATHS=$(otool -l "$EXE" | awk '$1 == "cmd" && $2 == "LC_RPATH" { getline; getline; print $2 }' | LC_ALL=C sort -u | tr '\n' ' ')
+[[ "$RPATHS" == "/usr/lib/swift @executable_path/../Frameworks @loader_path " ]] || { echo "✗ unexpected runpaths: $RPATHS" >&2; exit 1; }
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp LICENSE "$APP/Contents/Resources/LICENSE.txt"
+# Sparkle (software updates). ditto keeps the framework's symlinks and its own code signature.
+mkdir -p "$APP/Contents/Frameworks"
+ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
+cp .build/artifacts/sparkle/Sparkle/LICENSE "$APP/Contents/Resources/Sparkle-LICENSE.txt"   # Sparkle's MIT notice
 
 # The version lives in one place: the VERSION file (Semantic Versioning, e.g. 1.2.0 or 1.3.0-beta.1).
 # macOS allows only digits and dots in CFBundleShortVersionString, so a pre-release suffix is dropped there.
@@ -46,12 +62,23 @@ BUILD_NUMBER=${BUILD_NUMBER:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $SHORT_VERSION" -c "Set :CFBundleVersion $BUILD_NUMBER" "$APP/Contents/Info.plist"
 echo "→ Version $VERSION (build $BUILD_NUMBER)"
 
+# Never --deep: Sparkle's helpers carry their own signatures and entitlements (Sparkle's documentation says so too).
 SIGN_IDENTITY=${SIGN_IDENTITY:--}
 if [[ "$SIGN_IDENTITY" == "-" ]]; then
   echo "→ Signing (ad-hoc)"
-  codesign --force --deep --sign - "$APP"
+  # Sparkle.framework ships ad-hoc signed already; signing the app seals it in.
+  codesign --force --sign - "$APP"
 else
   echo "→ Signing with $SIGN_IDENTITY (hardened runtime)"
-  codesign --force --deep --options runtime --timestamp --sign "$SIGN_IDENTITY" "$APP"
+  # Inside out, as Sparkle documents: its helpers, then the framework, then the app.
+  F="$APP/Contents/Frameworks/Sparkle.framework"
+  sign() { codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$@"; }
+  sign "$F/Versions/B/XPCServices/Installer.xpc"
+  sign --preserve-metadata=entitlements "$F/Versions/B/XPCServices/Downloader.xpc"
+  sign "$F/Versions/B/Autoupdate"
+  sign "$F/Versions/B/Updater.app"
+  sign "$F"
+  sign "$APP"
 fi
+codesign --verify --deep --strict "$APP"
 echo "✓ $APP"

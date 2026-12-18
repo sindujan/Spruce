@@ -26,8 +26,8 @@ shasum -a 256 -c Spruce-x.y.z.dmg.sha256
 
 ## 2. Install
 
-1. Double-click the downloaded DMG.
-2. Drag **Spruce** onto the **Applications** folder shortcut in the window that opens.
+1. Double-click the downloaded DMG. A window opens with the Spruce icon and **Install Spruce** at the top.
+2. Drag **Spruce** onto the **Applications** folder, following the arrow.
 3. Eject the Spruce disk in Finder's sidebar.
 
 ## 3. Open Spruce for the first time
@@ -81,6 +81,10 @@ Spruce can't update itself while it runs from the DMG, or from where it was down
 Until Spruce is notarized, each update turns Full Disk Access off for Spruce, even though the switch still looks on. Switch it off and on again in **System Settings → Privacy & Security → Full Disk Access**, then reopen Spruce.
 
 ## Uninstalling
+
+**Easiest** (Spruce 1.1.1 and later): open the Spruce DMG and double-click **Uninstall Spruce**. It quits Spruce and moves the app, its history and its settings to the Trash, so you can still put them back until you empty the Trash. It leaves startup agents you switched off with Spruce where they are; see step 1 below to switch them back on. The first time you open it, macOS blocks it just as it blocked Spruce, because it isn't notarized yet: click **Open Anyway** in **System Settings → Privacy & Security**, as in [Open Spruce for the first time](#3-open-spruce-for-the-first-time). If your account isn't an administrator, it can't move Spruce out of Applications: it says so and moves only the history and settings, and you drag Spruce to the Trash in Finder.
+
+**By hand:**
 
 1. If you switched off startup agents in Spruce, switch them back on first (Performance → Background & Login Items), or later move their files from `~/Library/LaunchAgents/Disabled by Spruce` back to `~/Library/LaunchAgents`.
 2. Quit Spruce. If its icon is in the menu bar, click it and choose **Quit**.

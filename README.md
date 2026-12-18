@@ -1,3 +1,5 @@
+<p align="center"><img src="Resources/icon_1024.png" width="128" height="128" alt="Spruce app icon: a stethoscope on a green background"></p>
+
 # Spruce
 
 **A free, open-source checkup and cleaner app for your Mac.** It finds junk, leftovers, large files and suspicious startup items, shows you everything first, and moves only what you choose to the Trash.
@@ -76,7 +78,7 @@ Spruce works entirely on your Mac. It collects no personal data and has no analy
 
 ## Download and install
 
-1. Download **Spruce-x.y.z.dmg** from the [latest release](https://github.com/sindujan/Spruce/releases/latest).
+1. Download **Spruce-x.y.z.dmg** from the [latest release](https://github.com/sindujan/Spruce/releases/latest). The release page shows the Spruce icon at the top, and the installer shows it on its disk and window once opened. Your browser may show the downloaded file with a plain disk icon until you open it, because a file's custom icon doesn't survive a download.
 2. Open it and drag **Spruce** to **Applications**.
 3. Open Spruce. The first time, macOS blocks it because it isn't notarized by Apple yet. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
@@ -94,6 +96,7 @@ cd Spruce
 ./scripts/test.sh          # run the tests
 ./scripts/build-app.sh     # → build/Spruce.app (universal, ad-hoc signed)
 ./scripts/build-dmg.sh     # → build/Spruce-<version>.dmg and its .sha256
+./scripts/release-notes.sh > build/notes.md  # → the release page text, with the app icon at the top
 ```
 
 `scripts/toolchain.sh` picks the right SDK for your setup. Only with the Command Line Tools on macOS 27 does it build against the macOS 26.5 SDK, because the macOS 27 SDK's `@State` macro needs full Xcode.

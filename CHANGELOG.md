@@ -6,6 +6,17 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-18
+
+### Added
+
+- **Uninstall Spruce** on the disk image. It quits Spruce and moves the app, its history and its settings to the Trash, so you can still put them back until you empty the Trash. Startup agents you switched off with Spruce are left where they are, and it tells you where.
+
+### Changed
+
+- A new installer window: the Spruce icon and **Install Spruce** at the top, an arrow showing where to drag Spruce, and Uninstall Spruce below, on a light green background.
+- Release pages and the README show the Spruce icon at the top, so you can see what you're downloading.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added
@@ -81,7 +92,8 @@ First public release.
 - About panel, Help menu links, privacy policy, and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Spruce/compare/v1.1.0...HEAD
+[unreleased]: https://github.com/sindujan/Spruce/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/sindujan/Spruce/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/sindujan/Spruce/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/sindujan/Spruce/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/sindujan/Spruce/compare/v1.0.0...v1.0.1

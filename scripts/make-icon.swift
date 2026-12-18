@@ -1,11 +1,13 @@
 // Draws the Spruce app icon (1024×1024 PNG) with Core Graphics: a white stethoscope giving the Mac a checkup,
 // on a spruce-green squircle, with two small cleaning sparkles.
-// Usage: swift scripts/make-icon.swift <output.png>
+// Usage: swift scripts/make-icon.swift <output.png> [uninstall]
+//   uninstall: adds a red trash badge, for the "Uninstall Spruce" app on the DMG.
 import AppKit
 import CoreGraphics
 
 let size: CGFloat = 1024
 let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "icon_1024.png"
+let uninstallBadge = CommandLine.arguments.dropFirst(2).first == "uninstall"
 
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 let ctx = CGContext(data: nil, width: Int(size), height: Int(size), bitsPerComponent: 8, bytesPerRow: 0,
@@ -131,6 +133,52 @@ ctx.clip()
 let sheen = CGGradient(colorsSpace: space, colors: [color(1, 1, 1, 0.20), color(1, 1, 1, 0)] as CFArray, locations: [0, 1])!
 ctx.drawLinearGradient(sheen, start: CGPoint(x: 512, y: 924), end: CGPoint(x: 512, y: 600), options: [])
 ctx.restoreGState()
+
+// Uninstaller variant: a red badge with a white bin in the bottom-right corner, inside the icon's shape
+// (macOS puts icons that stick out of the standard shape on a white plate).
+if uninstallBadge {
+    let badge = CGRect(x: 594, y: 106, width: 300, height: 300)
+    ctx.saveGState()
+    ctx.setShadow(offset: CGSize(width: 0, height: -8), blur: 20, color: color(0, 0, 0, 0.4))
+    ctx.addEllipse(in: badge)
+    ctx.setFillColor(color(0.86, 0.20, 0.16))
+    ctx.fillPath()
+    ctx.restoreGState()
+    ctx.saveGState()
+    ctx.addEllipse(in: badge)
+    ctx.clip()
+    let red = CGGradient(colorsSpace: space, colors: [color(1, 0.36, 0.30), color(0.80, 0.15, 0.12)] as CFArray, locations: [0, 1])!
+    ctx.drawLinearGradient(red, start: CGPoint(x: 0, y: badge.maxY), end: CGPoint(x: 0, y: badge.minY), options: [])
+    ctx.restoreGState()
+    ctx.setStrokeColor(white)
+    ctx.setLineWidth(12)
+    ctx.strokeEllipse(in: badge.insetBy(dx: 6, dy: 6))
+    // Bin: lid, handle, body with three slots (drawn for a 340 pt badge, scaled to this one).
+    let cx = badge.midX, cy = badge.midY
+    ctx.saveGState()
+    ctx.translateBy(x: cx, y: cy)
+    ctx.scaleBy(x: badge.width / 340, y: badge.width / 340)
+    ctx.translateBy(x: -cx, y: -cy)
+    ctx.setFillColor(white)
+    ctx.fill(CGRect(x: cx - 92, y: cy + 52, width: 184, height: 26))
+    ctx.fill(CGRect(x: cx - 34, y: cy + 74, width: 68, height: 22))
+    let bin = CGMutablePath()
+    bin.move(to: CGPoint(x: cx - 72, y: cy + 40))
+    bin.addLine(to: CGPoint(x: cx + 72, y: cy + 40))
+    bin.addLine(to: CGPoint(x: cx + 60, y: cy - 92))
+    bin.addLine(to: CGPoint(x: cx - 60, y: cy - 92))
+    bin.closeSubpath()
+    ctx.addPath(bin)
+    ctx.fillPath()
+    ctx.setStrokeColor(color(0.86, 0.20, 0.16))
+    ctx.setLineWidth(14)
+    for dx: CGFloat in [-30, 0, 30] {
+        ctx.move(to: CGPoint(x: cx + dx, y: cy + 16))
+        ctx.addLine(to: CGPoint(x: cx + dx * 0.85, y: cy - 66))
+    }
+    ctx.strokePath()
+    ctx.restoreGState()
+}
 
 let image = ctx.makeImage()!
 let rep = NSBitmapImageRep(cgImage: image)

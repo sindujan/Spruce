@@ -51,17 +51,7 @@ jobs:
 
       - name: Release notes from CHANGELOG.md
         run: |
-          ./scripts/changelog-section.sh "$VERSION" > notes.md
-          if ! grep -q '[^[:space:]]' notes.md; then
-            echo "::error::CHANGELOG.md has no '## [$VERSION]' section with notes"; exit 1
-          fi
-          {
-            echo
-            echo "### Install"
-            echo "Download **Spruce-$VERSION.dmg**, open it and drag Spruce to Applications. Spruce isn't notarized yet, so the first time you open it macOS will block it. See [Installing Spruce](https://github.com/${GITHUB_REPOSITORY}/blob/main/docs/INSTALL.md) for the one-time steps."
-            echo
-            echo "SHA-256: \`$(cut -d' ' -f1 build/Spruce-$VERSION.dmg.sha256)\`"
-          } >> notes.md
+          REPO="$GITHUB_REPOSITORY" ./scripts/release-notes.sh "$VERSION" > notes.md
           cat notes.md
 
       - name: Publish release

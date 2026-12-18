@@ -56,7 +56,7 @@ public struct PrivacyScanner: Sendable {
             var items: [CleanItem] = []
             for profile in (try? fm.contentsOfDirectory(atPath: ffProfiles.path)) ?? [] {
                 let p = ffProfiles.appendingPathComponent(profile)
-                add(&items, p.appendingPathComponent("formhistory.sqlite"), detail: "\(profile) · form history")
+                add(&items, p.appendingPathComponent("formhistory.sqlite"), detail: "\(profile) · saved form entries (autofill)", recommended: false)
                 add(&items, p.appendingPathComponent("cookies.sqlite"), detail: "\(profile) · cookies (signs you out)", recommended: false)
             }
             items += FileSizer.children(of: path("Library/Caches/Firefox/Profiles"), detail: { _ in "Web cache" })

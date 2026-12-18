@@ -16,20 +16,20 @@ public struct MaintenanceTask: Identifiable, Sendable {
 public enum Maintenance {
     public static let tasks: [MaintenanceTask] = {
         var t: [MaintenanceTask] = [
-            .init(id: "ram", title: "Free Up RAM", summary: "Clears inactive memory so busy apps get room.",
+            .init(id: "ram", title: "Free Up RAM", summary: "Purges inactive memory and disk caches. Rarely needed; things may be slower for a moment afterwards.",
                   icon: "memorychip", command: "/usr/sbin/purge", needsAdmin: true),
-            .init(id: "dns", title: "Flush DNS Cache", summary: "Fixes sites that won't load after network changes.",
+            .init(id: "dns", title: "Flush DNS Cache", summary: "Can help when sites won't load after network changes.",
                   icon: "network", command: "dscacheutil -flushcache; killall -HUP mDNSResponder", needsAdmin: true),
-            .init(id: "spotlight", title: "Reindex Spotlight", summary: "Rebuilds the search index when results are wrong or missing.",
+            .init(id: "spotlight", title: "Reindex Spotlight", summary: "Rebuilds the search index when results are wrong or missing. Takes a while.",
                   icon: "magnifyingglass", command: "mdutil -E /", needsAdmin: true),
             .init(id: "launchservices", title: "Rebuild Launch Services",
-                  summary: "Fixes duplicate apps in \"Open With\" and wrong default apps.", icon: "square.stack.3d.up",
+                  summary: "Can help with duplicate apps in \"Open With\" or wrong default apps.", icon: "square.stack.3d.up",
                   command: "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user",
                   needsAdmin: false),
-            .init(id: "fonts", title: "Clear Font Caches", summary: "Fixes garbled or missing fonts.",
+            .init(id: "fonts", title: "Clear Font Caches", summary: "Can help with garbled or missing fonts.",
                   icon: "textformat", command: "atsutil databases -removeUser", needsAdmin: false),
             .init(id: "snapshots", title: "Thin Time Machine Snapshots",
-                  summary: "Frees space held by local Time Machine snapshots.", icon: "clock.arrow.2.circlepath",
+                  summary: "Permanently deletes local Time Machine snapshots on this Mac to free space. Backups on your backup disk aren't touched.", icon: "clock.arrow.2.circlepath",
                   command: "tmutil thinlocalsnapshots / 999999999999 4", needsAdmin: true),
         ]
         if FileManager.default.fileExists(atPath: "/usr/sbin/periodic") {

@@ -19,7 +19,7 @@ public struct CleanupRecord: Codable, Sendable, Equatable {
     }
 }
 
-/// What the last Smart Care scan found, so the dashboard can show it after a relaunch.
+/// What the last Checkup scan found, so the dashboard can show it after a relaunch.
 public struct ScanSummary: Codable, Sendable, Equatable {
     public var date: Date
     public var junkBytes: Int64

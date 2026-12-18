@@ -45,6 +45,9 @@ jobs:
             on && /^\[[^]]+\]: / { exit }
             on { print }
           ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no '## [$VERSION]' section with notes"; exit 1
+          fi
           {
             echo
             echo "### Install"

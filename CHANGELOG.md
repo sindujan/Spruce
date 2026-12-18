@@ -6,14 +6,30 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-18
+
 ### Added
 
 - Screenshots of Spruce in the README.
 - `scripts/make-demo-home.sh`, which makes a folder of realistic made-up files for screenshots, and a `--screenshot` flag that hides the test-mode banner.
+- Performance asks for confirmation before running maintenance tasks, and says plainly what each one changes for good.
+
+### Changed
+
+- Module names: **Smart Care** is now **Checkup**, **Space Lens** is now **Disk Map**, **Trash Bins** is now **Trash**, and **Large & Old Files** is now **Large Files**.
+- Malware Check says "Nothing suspicious found" instead of "No threats found", since it checks startup items only.
+- Maintenance task descriptions no longer promise fixes they can't guarantee. Thinning Time Machine snapshots now says it deletes local snapshots permanently.
+- The Full Disk Access banner now also appears in Checkup, Trash and Privacy, and explains that without it the Trash, Mail downloads, Safari data and recent-items lists look empty.
 
 ### Fixed
 
+- **Duplicates** can no longer remove every copy of a file: one copy of each is always kept, even if you tick the whole group.
+- **Privacy:** Firefox's saved form entries (autofill) are no longer pre-selected.
+- The README, privacy policy and About panel no longer say Empty Trash is the only permanent action, and describe accurately what Privacy, the Uninstaller and the safety guard cover.
+- The privacy policy now covers everything Spruce reads and changes, including startup agents it switches off.
 - Malware Check now says "1 item needs a look" instead of "1 items need a look".
+- Checkup and Dashboard say "1 suspicious startup item" in the singular.
+- The release workflow stops if the changelog has no section for the version, instead of publishing empty notes.
 
 ## [1.0.1] - 2026-12-18
 
@@ -54,6 +70,7 @@ First public release.
 - About panel, Help menu links, privacy policy, and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Spruce/compare/v1.0.1...HEAD
+[unreleased]: https://github.com/sindujan/Spruce/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/sindujan/Spruce/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/sindujan/Spruce/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sindujan/Spruce/releases/tag/v1.0.0

@@ -1,7 +1,7 @@
 # Spruce Privacy Policy
 
 **Effective date:** 18 December 2026
-**Last updated:** 18 December 2026 (version 1.0.1: added a contact email)
+**Last updated:** 18 December 2026 (version 1.0.2: lists everything Spruce reads and changes, including permanent maintenance tasks)
 **Applies to:** Spruce for macOS, version 1.0.0 and later
 **Published by:** Studio SinX (developer: Sindujan De Silva)
 
@@ -15,10 +15,12 @@ To find things you can clean, Spruce reads file and folder information **on your
 
 - Caches, logs, saved application state and developer tool caches in your user Library
 - Your Trash
-- Browser caches, history and cookie files (Safari, Chrome, Edge, Brave, Arc, Dia, Vivaldi, Firefox), so you can choose to remove them
-- Startup items (launch agents and daemons), to flag suspicious ones
+- Browser data, so you can choose to remove it: history and caches (Safari); history, caches, cookies and autofill data such as saved addresses and payment cards (Chrome, Edge, Brave, Arc, Dia, Vivaldi); caches, cookies and saved form entries (Firefox)
+- Recent-items lists (recently opened documents, apps and servers)
+- Mail attachment downloads, and installers in your Downloads folder
+- Startup items (launch agents and daemons) and the code signatures of the programs they start, to flag suspicious ones
 - Installed applications and their support files, for the Uninstaller
-- Your home folder, for Large & Old Files, Duplicates and Space Lens
+- Your home folder, for Large Files, Duplicates and Disk Map
 - System statistics (CPU, memory, disk, battery and running processes), for Monitor and the menu bar
 
 Duplicates compares files by computing a checksum (SHA-256) of their contents. The checksum is kept in memory only while the scan runs.
@@ -31,7 +33,7 @@ Spruce keeps one small file so its Dashboard can show your last checkup and what
 
 `~/Library/Application Support/Spruce/activity.json`
 
-It contains only dates, area names (such as "System Junk"), item counts and sizes. It contains **no file names, paths or file contents**. You can delete this file at any time. Spruce then starts a fresh history.
+It contains only dates, area names (such as "System Junk"), item counts and sizes. It contains **no file names, paths or file contents**. You can delete this file at any time. Spruce then starts a fresh history. If the file ever can't be read, Spruce renames it to `activity-unreadable.json` (or `activity-unreadable-2.json` and so on) in the same folder and starts a fresh one. If it can't rename it, it leaves the file alone and doesn't save. It never deletes it.
 
 macOS may also save ordinary app state, such as window size and position, as it does for every app.
 
@@ -40,12 +42,15 @@ macOS may also save ordinary app state, such as window size and position, as it 
 Spruce removes nothing unless you select it and confirm.
 
 - Everything you clean is **moved to the Trash**, so you can put it back.
-- **Empty Trash** is the only action that deletes permanently. It asks you first and deletes only the items it listed.
-- Maintenance tasks such as flushing the DNS cache are standard macOS commands that run only when you press Run.
+- **Empty Trash** deletes permanently. It asks you first and deletes only the items it listed.
+- **Maintenance tasks** in Performance are standard macOS commands that run only after you confirm. Some make permanent changes that don't go through the Trash: thinning local Time Machine snapshots deletes those snapshots (not your backup disk), rebuilding the Spotlight index, Launch Services database or font caches resets them, and the maintenance scripts delete old temporary files and rotate old system logs. The confirmation lists each of these before anything runs.
+- **Switching off a startup agent** unloads it and moves its file into `~/Library/LaunchAgents/Disabled by Spruce`. Switching it back on moves it back. Removing one moves its file to the Trash; your own agents are unloaded first, and system-wide ones stop at the next restart.
+- **Uninstalling an app** first asks the app to quit, then moves the app and the files you selected to the Trash.
+- **Quit** in Monitor asks the chosen app or process to quit.
 
 ## Permissions
 
-- **Full Disk Access** (optional, granted by you in System Settings → Privacy & Security) lets Spruce see Mail and Safari data. You can turn it off at any time.
+- **Full Disk Access** (optional, granted by you in System Settings → Privacy & Security) lets Spruce see your Trash, Mail downloads, Safari data and recent-items lists. Without it, those areas look empty. You can turn it off at any time.
 - **Folder access prompts** for Desktop, Documents, Downloads and similar folders come from macOS. You can allow or deny each one.
 - **Administrator password:** some maintenance tasks need administrator rights. macOS asks for your password in its own dialog; Spruce never sees or stores it.
 

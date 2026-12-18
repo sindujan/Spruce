@@ -36,7 +36,7 @@ enum AppInfo {
 
         Spruce works entirely on your Mac. It collects no personal data, has no analytics and sends nothing over the internet.
 
-        Provided "as is", without warranty. Everything except Empty Trash goes to the Trash first, so review before you empty it.
+        Provided "as is", without warranty. Cleanups go to the Trash first; Empty Trash and some maintenance tasks are permanent and say so before they run.
         """
         let credits = NSMutableAttributedString(string: body, attributes: [
             .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),

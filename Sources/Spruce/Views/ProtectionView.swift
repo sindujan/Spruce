@@ -23,7 +23,7 @@ struct ProtectionView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(model.suspicious.isEmpty ? "No threats found" : model.suspicious.count == 1 ? "1 item needs a look" : "\(model.suspicious.count) items need a look")
+                        Text(model.suspicious.isEmpty ? "Nothing suspicious found" : model.suspicious.count == 1 ? "1 item needs a look" : "\(model.suspicious.count) items need a look")
                             .font(.largeTitle.bold())
                         Text(model.items.count == 1 ? "Checked 1 launch agent or daemon." : "Checked \(model.items.count) launch agents and daemons.").foregroundStyle(.secondary)
                     }
@@ -43,7 +43,7 @@ struct ProtectionView: View {
                     if !showAll && model.suspicious.isEmpty {
                         VStack(spacing: 10) {
                             Image(systemName: "checkmark.shield.fill").font(.system(size: 60)).foregroundStyle(.green)
-                            Text("Everything that starts with your Mac looks properly signed.").foregroundStyle(.secondary)
+                            Text("No warning signs in your launch agents and daemons.").foregroundStyle(.secondary)
                         }
                     }
                 }

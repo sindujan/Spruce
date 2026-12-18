@@ -8,7 +8,7 @@ struct ReviewModuleView: View {
     let module: Module
     let model: ReviewModel
     var actionTitle = "Clean"
-    var banner: Banner?
+    var banners: [Banner] = []
     var confirm: String?
     var heroNote: String?
     var doneVerb = "moved to Trash"
@@ -17,7 +17,7 @@ struct ReviewModuleView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if let banner { BannerView(kind: banner) }
+            ForEach(banners, id: \.self) { BannerView(kind: $0) }
             switch model.phase {
             case .idle:
                 HeroView(module: module, note: heroNote) { Task { await model.scan() } }
@@ -118,6 +118,8 @@ struct ItemRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Checkbox(state: model.selection.contains(item.url) ? .on : .off) { model.toggle(item) }
+                .disabled(!model.canSelect(item))
+                .help(model.canSelect(item) ? "" : "Spruce always keeps one copy of each file")
             Image(nsImage: Finder.icon(item.url)).resizable().frame(width: 20, height: 20)
             VStack(alignment: .leading, spacing: 1) {
                 Text(item.name).lineLimit(1).truncationMode(.middle)
@@ -171,13 +173,12 @@ struct BannerView: View {
             Image(systemName: kind == .fullDiskAccess ? "lock.shield" : "exclamationmark.circle")
             switch kind {
             case .fullDiskAccess:
-                Text("Give Spruce Full Disk Access to also scan Mail and Safari data.")
+                Text("Without Full Disk Access, the Trash, Mail downloads, Safari data and recent-items lists look empty to Spruce.")
                 Spacer()
                 Button("Open Settings") { Finder.openFullDiskAccessSettings() }
             case .quitBrowsers:
-                Text("Quit your browsers before removing their data. Safari needs Full Disk Access.")
+                Text("Quit your browsers before removing their data.")
                 Spacer()
-                Button("Full Disk Access…") { Finder.openFullDiskAccessSettings() }
             }
         }
         .font(.callout)

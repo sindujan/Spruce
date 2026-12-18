@@ -6,7 +6,7 @@ Thanks for helping. Spruce is a free, open-source Mac cleaner maintained by Sind
 
 - **Safety first.** Spruce removes files. Any change that touches what gets found, pre-selected or removed needs a test, and must keep these rules:
   - every removal is reviewed by the user and confirmed;
-  - everything goes to the Trash, except an explicit Empty Trash;
+  - everything goes to the Trash, except an explicit Empty Trash and maintenance tasks that are confirmed first and say plainly what they change for good;
   - `SafetyGuard` is never bypassed.
 - **Privacy.** No network code, analytics, telemetry or tracking. File names and paths never leave the Mac and are never written to disk. See [PRIVACY.md](PRIVACY.md).
 - Be kind. This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -17,12 +17,12 @@ Open an issue and pick the matching form. For security problems, don't open a pu
 
 ## Building and testing
 
-You need macOS 14 or later and either Xcode or just the Xcode Command Line Tools (`xcode-select --install`).
+To build Spruce you need Swift 6.4: Xcode 27, or the matching Xcode Command Line Tools (`xcode-select --install`), on a macOS version they support. The app itself runs on macOS 14 or later.
 
 ```bash
 ./scripts/test.sh          # run the tests
 ./scripts/build-app.sh     # build build/Spruce.app
-./scripts/build-dmg.sh     # build build/Spruce.dmg
+./scripts/build-dmg.sh     # build build/Spruce-<version>.dmg and its .sha256
 ```
 
 **Never test cleanups on your real files.** Use test mode, which confines every scan and removal to a folder of fake junk:
@@ -47,7 +47,7 @@ By contributing, you agree that your contribution is licensed under the project'
 Spruce uses [Semantic Versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
 
 1. Set the new version in the `VERSION` file (for example `1.1.0`).
-2. In `CHANGELOG.md`, rename **Unreleased** to `[1.1.0] - YYYY-MM-DD` and update the compare links.
+2. In `CHANGELOG.md`, rename **Unreleased** to `[1.1.0] - YYYY-MM-DD`, add a new empty `## [Unreleased]` above it, and update the links at the bottom: `[unreleased]` compares from the new tag, and add a `[1.1.0]` compare link.
 3. Commit both, then tag and push:
    ```bash
    git tag -a v1.1.0 -m "Spruce 1.1.0"

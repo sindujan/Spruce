@@ -60,14 +60,15 @@ struct ContentView: View {
         case .smartCare: SmartCareView()
         case .systemJunk:
             ReviewModuleView(module: m, model: state.junk, actionTitle: "Clean",
-                             banner: state.hasFullDiskAccess ? nil : .fullDiskAccess)
+                             banners: state.hasFullDiskAccess ? [] : [.fullDiskAccess])
         case .trash:
             ReviewModuleView(module: m, model: state.trash, actionTitle: "Empty",
+                             banners: state.hasFullDiskAccess ? [] : [.fullDiskAccess],
                              confirm: "Empty the Trash? Items will be deleted permanently and can't be recovered.",
                              doneVerb: "deleted permanently")
         case .privacy:
             ReviewModuleView(module: m, model: state.privacy, actionTitle: "Remove",
-                             banner: .quitBrowsers,
+                             banners: [.quitBrowsers] + (state.hasFullDiskAccess ? [] : [.fullDiskAccess]),
                              confirm: "Quit your browsers first. Remove the selected browsing data?")
         case .protection: ProtectionView()
         case .performance: PerformanceView()
@@ -78,7 +79,7 @@ struct ContentView: View {
                              heroNote: "Nothing is pre-selected: tick only what you're sure you don't need.")
         case .duplicates:
             ReviewModuleView(module: m, model: state.duplicates, actionTitle: "Remove",
-                             heroNote: "Checks Desktop, Documents, Downloads, Pictures, Movies and Music for files over 100 KB. The newest copy of each file is kept.")
+                             heroNote: "Checks Desktop, Documents, Downloads, Pictures, Movies and Music for files over 100 KB. The newest copy is never pre-selected, and Spruce always keeps at least one copy of each file.")
         case .spaceLens: SpaceLensView()
         }
     }

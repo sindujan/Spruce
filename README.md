@@ -9,7 +9,7 @@
 
 Made by **Sindujan De Silva** · **Studio SinX**
 
-![Spruce's Smart Care screen after a checkup: cards for System Junk, Trash, Malware Check, Memory, App Leftovers and Large Files, with a Run button](docs/screenshots/smart-care.webp)
+![Spruce's Checkup screen: cards for System Junk, Trash, Malware Check, Memory, App Leftovers and Large Files, with a Run button](docs/screenshots/checkup.webp)
 
 ---
 
@@ -18,17 +18,17 @@ Made by **Sindujan De Silva** · **Studio SinX**
 | Area | Module | What it does |
 |---|---|---|
 | | **Dashboard** | Your Mac at a glance: health, live CPU, memory, disk and battery, what your last checkup found, and how much you've cleaned over time. |
-| | **Smart Care** | One checkup across junk, Trash, startup items, app leftovers and large files. **Run** cleans the recommended junk after you confirm. |
+| | **Checkup** | One scan across junk, Trash, startup items, app leftovers and large files. **Run** moves the recommended junk to the Trash after you confirm. |
 | Cleanup | **System Junk** | User caches, logs, saved app state, developer caches (Xcode, npm, Gradle and others), Mail attachments, old installers in Downloads. |
-| | **Trash Bins** | Lists what's in your Trash and permanently deletes only the items you tick, after you confirm. |
+| | **Trash** | Lists what's in your Trash and permanently deletes only the items you tick, after you confirm. |
 | Protection | **Malware Check** | Checks launch agents and daemons for warning signs: unsigned programs, hidden or temporary locations, known adware names, leftovers of deleted apps. This is a heuristic check, *not* an antivirus. |
-| | **Privacy** | Browser history, caches and cookies (Safari, Chrome, Edge, Brave, Arc, Dia, Vivaldi, Firefox) and recent-items lists. Cookies and autofill are never pre-selected. |
-| Speed | **Performance** | Maintenance tasks (flush DNS, reindex Spotlight, rebuild Launch Services and more), and switching your own startup agents on and off. |
+| | **Privacy** | Browser data you can choose to remove: history and caches for Safari; history, caches, cookies and autofill data (saved addresses and payment cards) for Chrome, Edge, Brave, Arc, Dia and Vivaldi; caches, cookies and saved form entries for Firefox (its history stays, as it shares a file with bookmarks); and recent-items lists. Cookies, autofill and saved form data are never pre-selected. |
+| Speed | **Performance** | Maintenance tasks (flush DNS, reindex Spotlight, rebuild Launch Services, thin local Time Machine snapshots and more), run only after you confirm, and switching your own startup agents on and off. |
 | | **Monitor** | Live CPU, memory, disk and battery, and the apps using the most. Also in the menu bar. |
-| Applications | **Uninstaller** | Removes an app together with its support files, caches, preferences and launch agents, and finds leftovers of apps you've already deleted. |
-| Files | **Large & Old Files** | Files over 50 MB in your home folder, grouped by kind. Nothing is pre-selected. |
-| | **Duplicates** | Identical files in Desktop, Documents, Downloads, Pictures, Movies and Music. The newest copy is always kept. |
-| | **Space Lens** | Folder sizes as bars. Click to drill in. |
+| Applications | **Uninstaller** | Removes an app together with its support files, caches, preferences and your user launch agents, and finds leftovers of apps you've already deleted. |
+| Files | **Large Files** | Files over 50 MB in your home folder, grouped by kind. Nothing is pre-selected. |
+| | **Duplicates** | Identical files over 100 KB in Desktop, Documents, Downloads, Pictures, Movies and Music. The newest copy is never pre-selected, and Spruce won't let you remove every copy of a file. |
+| | **Disk Map** | Folder sizes as bars. Click to drill in. |
 
 ## Screenshots
 
@@ -58,12 +58,14 @@ The screenshots use a folder of made-up files in test mode (`scripts/make-demo-h
 Spruce deletes files, so it's built to be careful:
 
 - **You see everything first.** Every module shows a checklist. Only items you tick are removed, and every removal asks for confirmation.
-- **Everything goes to the Trash.** You can put things back until you empty the Trash. *Empty Trash* is the only permanent deletion, and it deletes only the items it listed.
+- **Cleanups go to the Trash.** You can put things back until you empty the Trash. Two things are permanent and say so before they run:
+  - *Empty Trash*, which deletes only the items it listed;
+  - some *Performance* maintenance tasks, notably thinning local Time Machine snapshots (your backup disk isn't touched).
 - **Protected places are never touched:**
   - system folders and Apple's own apps;
   - your home folder and its main folders;
-  - Keychains, iCloud Drive, Mail and Messages data;
-  - other apps' private data.
+  - Keychains, iCloud Drive, and the Mail and Messages folders in your Library (Mail's downloaded attachments are offered as junk);
+  - Apple apps' sandboxed data in `~/Library/Containers` and `Group Containers` (except their caches).
 
   This holds even through shortcuts (symlinks) or differently capitalised names.
 - **Nothing runs by itself.** Spruce never scans or cleans in the background.
@@ -100,7 +102,7 @@ cd Spruce
 
 Never try cleanups on your real files while developing. Test mode makes Spruce treat a folder of fake junk as your home folder:
 
-- every scan and removal stays inside that folder;
+- every scan and removal stays inside that folder (Monitor's process list and Disk Map's "Choose Folder…" still show your real Mac, so don't act on them);
 - installed apps and system-wide items are left out, and `launchctl` is never called;
 - an orange banner shows it's on.
 
@@ -112,7 +114,7 @@ open build/Spruce.app --args --home=$HOME/Desktop/spruce-testhome
 "Move to Trash" in test mode still uses your real Trash, because that's how macOS trashing works.
 
 Other developer flags:
-- `--module=<name>` opens a module at launch;
+- `--module=<name>` opens a module at launch. Names: `dashboard`, `smartCare` (Checkup), `systemJunk`, `trash`, `protection` (Malware Check), `privacy`, `performance`, `monitor`, `uninstaller`, `largeFiles`, `duplicates`, `spaceLens` (Disk Map);
 - `--scan` starts its scan, which is read-only;
 - `--screenshot` hides the test-mode banner. It works only together with `--home=`, so Spruce stays inside the test folder.
 
@@ -140,7 +142,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 
 ## Disclaimer
 
-Spruce is provided **"as is", without warranty of any kind** (see the [license](LICENSE)). It only removes what you select and confirm, and it moves things to the Trash first. Still, please:
+Spruce is provided **"as is", without warranty of any kind** (see the [license](LICENSE)). It only removes what you select and confirm, and cleanups go to the Trash first. Empty Trash and some maintenance tasks are permanent and say so before they run. Still, please:
 - review what's selected before you clean;
 - check your Trash before emptying it;
 - keep a backup of your Mac, for example with Time Machine.

@@ -17,7 +17,7 @@ final class AppState {
         // Runs in a Task so the cleaning model has finished (and is no longer busy) before anything rescans.
         let wiring: [(ReviewModel, String, CleanupRecord.Kind)] = [
             (junk, "System Junk", .trashed), (trash, "Trash", .deleted), (privacy, "Privacy", .trashed),
-            (largeFiles, "Large & Old Files", .trashed), (duplicates, "Duplicates", .trashed),
+            (largeFiles, "Large Files", .trashed), (duplicates, "Duplicates", .trashed),
             (leftovers, "App Leftovers", .trashed),
         ]
         for (model, area, kind) in wiring {
@@ -37,7 +37,7 @@ final class AppState {
 
     private var scanModels: [ReviewModel] { [junk, trash, leftovers, largeFiles] }
 
-    /// Smart Care's scan: read-only, runs every area's scanner and saves a summary for the dashboard.
+    /// Checkup's scan: read-only, runs every area's scanner and saves a summary for the dashboard.
     /// If an area is already scanning or cleaning on its own screen, waits for it first, so every figure saved
     /// comes from a scan that actually ran.
     func smartScan() async {
@@ -56,7 +56,7 @@ final class AppState {
         smartCarePhase = .ready
     }
 
-    /// Saves what the scanned areas hold as a new "last checkup", dated now. Only a full Smart Care scan does this.
+    /// Saves what the scanned areas hold as a new "last checkup", dated now. Only a full Checkup scan does this.
     private func saveScanSummary() {
         activity.saveScan(ScanSummary(
             junkBytes: junk.totalSize, trashBytes: trash.totalSize, trashItems: trash.allItems.count,
@@ -80,11 +80,12 @@ final class AppState {
     let junk = ReviewModel(scanner: { JunkScanner().scan().filter { $0.id != "trash" } })
     /// Deletes only the Trash items the user reviewed and left ticked.
     let trash = ReviewModel(scanner: { [JunkScanner().trash()] }, cleaner: { Trasher.deleteFromTrash($0) })
-    /// Smart Care's state lives here so it survives switching modules.
+    /// Checkup's state lives here so it survives switching modules.
     var smartCarePhase: ReviewModel.Phase = .idle
     let privacy = ReviewModel(scanner: { PrivacyScanner().scan() })
     let largeFiles = ReviewModel(scanner: { AppState.largeFileGroups() })
-    let duplicates = ReviewModel(scanner: { AppState.duplicateGroups() }, afterClean: AppState.regroupDuplicates)
+    let duplicates = ReviewModel(scanner: { AppState.duplicateGroups() }, afterClean: AppState.regroupDuplicates,
+                                 keepOnePerGroup: true)
     let leftovers = ReviewModel(scanner: {
         let u = AppUninstaller()
         let items = u.orphanedLeftovers(installed: u.installedApps())

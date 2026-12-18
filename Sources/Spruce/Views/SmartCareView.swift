@@ -16,7 +16,11 @@ struct SmartCareView: View {
     private var busy: Bool { phase == .scanning || phase == .cleaning }
 
     var body: some View {
-        content.task { if state.autoScan && phase == .idle { await scanAll() } }
+        VStack(spacing: 0) {
+            if !state.hasFullDiskAccess { BannerView(kind: .fullDiskAccess) }
+            content
+        }
+        .task { if state.autoScan && phase == .idle { await scanAll() } }
     }
 
     @ViewBuilder private var content: some View {
@@ -24,7 +28,7 @@ struct SmartCareView: View {
         case .idle:
             HeroView(module: .smartCare) { Task { await scanAll() } }
         case .scanning:
-            ScanningView(module: .smartCare, message: "Looking for junk, threats and clutter…")
+            ScanningView(module: .smartCare, message: "Looking for junk, suspicious startup items and clutter…")
         case .cleaning:
             ScanningView(module: .smartCare, message: "Cleaning…", cleaning: true)
         case .ready, .done:
@@ -73,6 +77,7 @@ struct SmartCareView: View {
                 Tile(module: .trash, title: "Trash", value: formatBytes(state.trash.totalSize), caption: "sitting in the Trash"),
                 Tile(module: .protection, value: "\(state.protection.suspicious.count)",
                      caption: state.protection.suspicious.isEmpty ? "suspicious startup items: all clear"
+                                                                  : state.protection.suspicious.count == 1 ? "suspicious startup item to review"
                                                                   : "suspicious startup items to review",
                      warn: !state.protection.suspicious.isEmpty),
                 Tile(module: .monitor, title: "Memory", value: "\(Int(state.stats.snapshot.memoryPressure * 100))%",

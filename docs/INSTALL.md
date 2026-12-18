@@ -59,7 +59,7 @@ This skips Apple's download check for this app, so only do it for a copy you've 
 
 ## 4. Permissions (optional)
 
-- **Full Disk Access** lets Spruce see Mail downloads and Safari data. Without it, Spruce still works but skips those places, and shows a banner with a shortcut.
+- **Full Disk Access** lets Spruce see your Trash, Mail downloads, Safari data and recent-items lists. Without it, Spruce still works, but those areas look empty, and it shows a banner with a shortcut.
   - **To grant it:** open **System Settings → Privacy & Security → Full Disk Access**, turn on **Spruce** (use **+** to add it if it isn't listed), then quit and reopen Spruce.
   - **To take it back:** switch it off in the same place.
 - **Folder prompts:** the first time Spruce looks in Desktop, Documents, Downloads and similar folders, macOS asks you to allow it. Allow the ones you want Spruce to check.
@@ -74,9 +74,10 @@ Until Spruce is notarized, macOS may ask you to allow it again after an update, 
 
 ## Uninstalling
 
-1. Quit Spruce. If its icon is in the menu bar, click it and choose **Quit**.
-2. Drag **Spruce** from Applications to the Trash.
-3. Optionally, also delete its history folder: `~/Library/Application Support/Spruce`.
+1. If you switched off startup agents in Spruce, switch them back on first (Performance → Background & Login Items), or later move their files from `~/Library/LaunchAgents/Disabled by Spruce` back to `~/Library/LaunchAgents`.
+2. Quit Spruce. If its icon is in the menu bar, click it and choose **Quit**.
+3. Drag **Spruce** from Applications to the Trash.
+4. Optionally, also delete its history folder: `~/Library/Application Support/Spruce`.
 
 ## Problems?
 

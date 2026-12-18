@@ -2,7 +2,7 @@ import SpruceCore
 import SwiftUI
 
 /// The start screen: health, live stats, the last checkup's findings, cleanup history and shortcuts.
-/// It never scans or removes anything by itself: "Scan now" starts Smart Care's scan, and every other
+/// It never scans or removes anything by itself: "Scan now" starts Checkup's scan, and every other
 /// button only opens a module, where the usual confirmations apply.
 struct DashboardView: View {
     @Environment(AppState.self) private var state
@@ -94,13 +94,13 @@ struct DashboardView: View {
                 Tile(module: .trash, title: "Trash", value: formatBytes(s.trashBytes),
                      caption: "in the Trash (\(s.trashItems) item\(s.trashItems == 1 ? "" : "s"))"),
                 Tile(module: .protection, value: "\(s.suspicious)",
-                     caption: s.suspicious == 0 ? "suspicious startup items: all clear" : "suspicious startup items to review",
+                     caption: s.suspicious == 0 ? "suspicious startup items: all clear" : s.suspicious == 1 ? "suspicious startup item to review" : "suspicious startup items to review",
                      warn: s.suspicious > 0),
                 Tile(module: .uninstaller, title: "App Leftovers", value: formatBytes(s.leftoversBytes),
                      caption: "in leftovers from removed apps"),
                 Tile(module: .largeFiles, title: "Large Files", value: "\(s.largeFiles)",
                      caption: "large files (\(formatBytes(s.largeFilesBytes)))"),
-                // Live, not from the checkup: free space now, opening Space Lens to see what uses it.
+                // Live, not from the checkup: free space now, opening Disk Map to see what uses it.
                 Tile(module: .spaceLens, title: "Disk Space", value: disk.diskTotal > 0 ? formatBytes(disk.diskFree) : "…",
                      caption: disk.diskTotal > 0 ? "free of \(formatBytes(disk.diskTotal)), right now" : "measuring…"),
             ])
@@ -119,10 +119,10 @@ struct DashboardView: View {
 
     private var quickActions: some View {
         HStack(spacing: 12) {
-            QuickAction(module: .smartCare, title: "Smart Care")
+            QuickAction(module: .smartCare, title: "Checkup")
             QuickAction(module: .trash, title: "Empty Trash…")
             QuickAction(module: .uninstaller, title: "Uninstaller")
-            QuickAction(module: .spaceLens, title: "Space Lens")
+            QuickAction(module: .spaceLens, title: "Disk Map")
         }
     }
 

@@ -9,17 +9,17 @@ enum Module: String, CaseIterable, Identifiable, Hashable {
     var title: String {
         switch self {
         case .dashboard: "Dashboard"
-        case .smartCare: "Smart Care"
+        case .smartCare: "Checkup"
         case .systemJunk: "System Junk"
-        case .trash: "Trash Bins"
+        case .trash: "Trash"
         case .protection: "Malware Check"
         case .privacy: "Privacy"
         case .performance: "Performance"
         case .monitor: "Monitor"
         case .uninstaller: "Uninstaller"
-        case .largeFiles: "Large & Old Files"
+        case .largeFiles: "Large Files"
         case .duplicates: "Duplicates"
-        case .spaceLens: "Space Lens"
+        case .spaceLens: "Disk Map"
         }
     }
 
@@ -43,7 +43,7 @@ enum Module: String, CaseIterable, Identifiable, Hashable {
     var tagline: String {
         switch self {
         case .dashboard: "Your Mac at a glance: health, findings and what you've cleaned."
-        case .smartCare: "Scan your whole Mac in one go: junk, threats, speed and clutter."
+        case .smartCare: "Check your whole Mac in one go: junk, suspicious startup items, leftovers and large files."
         case .systemJunk: "Clear caches, logs and developer leftovers that apps rebuild on their own."
         case .trash: "See what's sitting in your Trash and empty it for good."
         case .protection: "Check startup agents and daemons for signs of adware or broken leftovers."
@@ -75,7 +75,7 @@ enum Module: String, CaseIterable, Identifiable, Hashable {
         case "Speed": [Color(red: 0.90, green: 0.45, blue: 0.10), Color(red: 0.45, green: 0.12, blue: 0.18)]
         case "Applications": [Color(red: 0.15, green: 0.45, blue: 0.90), Color(red: 0.08, green: 0.15, blue: 0.45)]
         case "Files": [Color(red: 0.50, green: 0.30, blue: 0.90), Color(red: 0.18, green: 0.10, blue: 0.40)]
-        // Dashboard and Smart Care: spruce green, mint to deep spruce.
+        // Dashboard and Checkup: spruce green, mint to deep spruce.
         default: [Color(red: 0.30, green: 0.82, blue: 0.55), Color(red: 0.03, green: 0.30, blue: 0.22)]
         }
     }
